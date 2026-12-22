@@ -169,8 +169,11 @@ export function uneval(value, replacer) {
 						error(`Cannot stringify objects with __proto__ keys`, thing);
 					}
 
+					const child = thing[key];
+					if (is_simple(child)) continue; // can't fail, nothing to record
+
 					keys.push(key);
-					walk(thing[key]);
+					walk(child);
 					keys.pop();
 				}
 				break;
@@ -193,8 +196,11 @@ export function uneval(value, replacer) {
 			case 'Array':
 				for (let i = 0; i < thing.length; i += 1) {
 					if (!Object.hasOwn(thing, i)) error(`Cannot stringify a sparse array`, thing);
+					const child = thing[i];
+					if (is_simple(child)) continue;
+
 					keys.push(i);
-					walk(thing[i]);
+					walk(child);
 					keys.pop();
 				}
 				break;
