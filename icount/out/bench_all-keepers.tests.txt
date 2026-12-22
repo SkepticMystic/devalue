@@ -1,0 +1,30 @@
+## tests, node 22
+ RUN  v5.0.1 /tmp/dv/bench_all-keepers
+ Test Files  16 passed (16)
+      Tests  1785 passed (1785)
+   Start at  10:17:44
+   Duration  4.16s (tests 84%, import 8%, transform 8%, worker 1%)
+## tests, node 24
+ RUN  v5.0.1 /tmp/dv/bench_all-keepers
+ Test Files  16 passed (16)
+      Tests  1817 passed (1817)
+   Start at  10:17:49
+   Duration  3.82s (tests 84%, import 8%, transform 7%, worker 1%)
+## tests, node 26
+ RUN  v5.0.1 /tmp/dv/bench_all-keepers
+ Test Files  16 passed (16)
+      Tests  1817 passed (1817)
+   Start at  10:17:53
+   Duration  3.50s (tests 87%, import 7%, transform 5%, worker 1%)
+## tsc, oxfmt
+Files:              206
+Lines:           120592
+Identifiers:      97577
+Symbols:         138843
+Types:            73530
+Instantiations:   79763
+Memory used:    137907K
+Memory allocs:   773184
+
+All matched files use the correct format.
+Finished in 16ms on 30 files using 4 threads.
