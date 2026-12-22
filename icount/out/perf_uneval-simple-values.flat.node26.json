@@ -1,0 +1,92 @@
+{
+ "uneval/numbers": {
+  "i": 651436,
+  "a": 72351,
+  "spread": 1.2
+ },
+ "uneval/records": {
+  "i": 4096082,
+  "a": 427110,
+  "spread": 2.8
+ },
+ "uneval/small": {
+  "i": 21472,
+  "a": 5265,
+  "spread": 0.1
+ },
+ "uneval/rows": {
+  "i": 2095020,
+  "a": 250171,
+  "spread": 472.9
+ },
+ "uneval/strings": {
+  "i": 710464,
+  "a": 84062,
+  "spread": 1.1
+ },
+ "uneval/set": {
+  "i": 779540,
+  "a": 110374,
+  "spread": 1
+ },
+ "uneval/html": {
+  "i": 1428154,
+  "a": 208716,
+  "spread": 328
+ },
+ "uneval/map": {
+  "i": 2147151,
+  "a": 286911,
+  "spread": 0.4
+ },
+ "uneval/shared": {
+  "i": 1619887,
+  "a": 219881,
+  "spread": 80.6
+ },
+ "uneval/bytes32": {
+  "i": 937817,
+  "a": 82650,
+  "spread": 0.8
+ },
+ "uneval/replacer": {
+  "i": 4141360,
+  "a": 422849,
+  "spread": 2.8
+ },
+ "uneval/small-replacer": {
+  "i": 21633,
+  "a": 5179,
+  "spread": 0.1
+ },
+ "uneval/emoji": {
+  "i": 300963,
+  "a": 43014,
+  "spread": 2.6
+ },
+ "uneval/cjk": {
+  "i": 300663,
+  "a": 40829,
+  "spread": 2.6
+ },
+ "uneval/set-flat": {
+  "i": 779823,
+  "a": 106590,
+  "spread": 1
+ },
+ "uneval/map-flat": {
+  "i": 2147521,
+  "a": 290259,
+  "spread": 0.4
+ },
+ "uneval/floats": {
+  "i": 1151064,
+  "a": 162481,
+  "spread": 1.4
+ },
+ "uneval/records-flat": {
+  "i": 4096447,
+  "a": 423571,
+  "spread": 2.8
+ }
+}

@@ -1,0 +1,30 @@
+## tests, node 22
+ RUN  v5.0.1 /tmp/dv/perf_uneval-simple-values
+ Test Files  16 passed (16)
+      Tests  1781 passed (1781)
+   Start at  10:25:51
+   Duration  5.06s (tests 80%, transform 9%, import 9%, worker 1%)
+## tests, node 24
+ RUN  v5.0.1 /tmp/dv/perf_uneval-simple-values
+ Test Files  16 passed (16)
+      Tests  1813 passed (1813)
+   Start at  10:25:57
+   Duration  4.43s (tests 85%, import 8%, transform 6%, worker 1%)
+## tests, node 26
+ RUN  v5.0.1 /tmp/dv/perf_uneval-simple-values
+ Test Files  16 passed (16)
+      Tests  1813 passed (1813)
+   Start at  10:26:02
+   Duration  4.08s (tests 86%, import 7%, transform 6%, worker 1%)
+## tsc, oxfmt
+Files:              206
+Lines:           120569
+Identifiers:      97555
+Symbols:         138881
+Types:            73467
+Instantiations:   79616
+Memory used:    137932K
+Memory allocs:   772084
+
+All matched files use the correct format.
+Finished in 17ms on 30 files using 4 threads.
