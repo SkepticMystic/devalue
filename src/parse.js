@@ -94,7 +94,7 @@ function revive(payload, revivers, options, copy) {
 	let promises = /** @type {Map<number, PromiseEntry> | null} */ (null);
 
 	// `for in` is faster than `Object.keys`, but it also visits enumerable keys
-	// that someone added to Object.prototype, so it is only used if there are none.
+	// that someone added to Object.prototype, so those are skipped if there are any.
 	// Object.prototype pollution is the only way this could happen, as all
 	// objects we walk are either created by JSON.parse or our own object creation
 	// hooks.
@@ -272,8 +272,8 @@ function revive(payload, revivers, options, copy) {
 			if (copy) v = v.slice();
 			if (values !== null) values.push(v);
 
-			// this is `field` written out for arrays: calling `field` for every
-			// element is measurably slower, by up to a third on Bun
+			// `object` has the same loop body. sharing it in a function called for
+			// every element is measurably slower, by up to a third on Bun
 			for (let i = 0; i < v.length; i += 1) {
 				const child = v[i];
 
@@ -309,11 +309,24 @@ function revive(payload, revivers, options, copy) {
 			if (copy) v = { ...v };
 			if (values !== null) values.push(v);
 
-			if (own_keys) {
-				const names = Object.keys(v);
-				for (let i = 0; i < names.length; i += 1) field(v, names[i]);
-			} else {
-				for (const key in v) field(v, key);
+			// `v[key]` is read right here because engines only have a fast path for
+			// it in the body of the `for in` loop that `key` comes from
+			for (const key in v) {
+				if (own_keys && !Object.hasOwn(v, key)) continue;
+				if (key === '__proto__') throw new Error(PROTO);
+
+				const child = v[key];
+
+				if (typeof child === 'string') {
+					if (child.charCodeAt(0) === DOLLAR) {
+						v[key] = string(child);
+					} else if (values !== null && child.length >= MIN_SHARED_STRING) {
+						values.push(child);
+					}
+				} else if (child !== null && typeof child === 'object') {
+					const revived = Array.isArray(child) ? array(child) : object(child);
+					if (revived !== child) v[key] = revived;
+				}
 			}
 
 			return v;
@@ -334,28 +347,6 @@ function revive(payload, revivers, options, copy) {
 		}
 
 		return out;
-	}
-
-	/**
-	 * Revives one property of an object, in place
-	 * @param {Record<string, any>} v
-	 * @param {string} key
-	 */
-	function field(v, key) {
-		if (key === '__proto__') throw new Error(PROTO);
-
-		const child = v[key];
-
-		if (typeof child === 'string') {
-			if (child.charCodeAt(0) === DOLLAR) {
-				v[key] = string(child);
-			} else if (values !== null && child.length >= MIN_SHARED_STRING) {
-				values.push(child);
-			}
-		} else if (child !== null && typeof child === 'object') {
-			const revived = Array.isArray(child) ? array(child) : object(child);
-			if (revived !== child) v[key] = revived;
-		}
 	}
 
 	/**
