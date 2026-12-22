@@ -37,3 +37,16 @@ describe('base64_encode_decode', () => {
 		}
 	});
 });
+
+// a small Buffer is part of a larger pool, which holds other people's bytes
+test.each([0, 10, 10_000, 100_000])(
+	'decode_buffer gives a buffer of %i bytes and no more',
+	(length) => {
+		const data = new Uint8Array(length).fill(7);
+		const decoded = base64.decode_buffer(base64.encode_buffer(data.buffer));
+
+		expect(decoded).toBeInstanceOf(ArrayBuffer);
+		expect(decoded.byteLength).toBe(length);
+		expect(Buffer.compare(new Uint8Array(decoded), data)).toBe(0);
+	}
+);
