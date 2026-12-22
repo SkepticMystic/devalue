@@ -142,25 +142,21 @@ const is_well_formed =
 // the line/paragraph separators (kept escaped for engines predating ES2019,
 // which rejected them in string literals). It also escapes unpaired
 // surrogates as `\\udXXX`, so the result survives UTF-8 transport
-const json_leaves_raw = /[<\u2028\u2029]/g;
-
-/** @type {Record<string, string>} */
-const raw_escapes = { '<': '\\u003C', '\u2028': '\\u2028', '\u2029': '\\u2029' };
-
-/** @param {string} char */
-function escape_raw(char) {
-	return raw_escapes[char];
-}
 
 /**
  * Escapes what `JSON.stringify` leaves raw. One byte strings cannot contain
- * the separators, so the scans are cheap when there is nothing to do
+ * the separators, so the scans are cheap when there is nothing to do.
+ * Replacing one character with a fixed string is much faster than matching
+ * all three with a callback, which would be called for every `<`
  * @param {string} json
  */
 export function escape_json(json) {
 	return json.indexOf('<') === -1 && json.indexOf('\u2028') === -1 && json.indexOf('\u2029') === -1
 		? json
-		: json.replace(json_leaves_raw, escape_raw);
+		: json
+				.replace(/\u2028/g, '\\u2028')
+				.replace(/\u2029/g, '\\u2029')
+				.replace(/</g, '\\u003C');
 }
 
 /** @param {string} str */
@@ -168,7 +164,7 @@ export function stringify_string(str) {
 	// the common case: nothing to escape, no per-character work
 	if (!needs_escape.test(str) && is_well_formed(str)) return `"${str}"`;
 
-	return JSON.stringify(str).replace(json_leaves_raw, escape_raw);
+	return escape_json(JSON.stringify(str));
 }
 
 const is_identifier = /^[a-zA-Z_$][a-zA-Z_$0-9]*$/;
