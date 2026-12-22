@@ -1,0 +1,182 @@
+{
+ "stringify/rows": {
+  "i": 1066396,
+  "a": 62724,
+  "spread": 0
+ },
+ "parse/small": {
+  "i": 9387,
+  "a": 1580,
+  "spread": 0.1
+ },
+ "stringify/small": {
+  "i": 12040,
+  "a": 2884,
+  "spread": 0.1
+ },
+ "uneval/small": {
+  "i": 29958,
+  "a": 5329,
+  "spread": 38.8
+ },
+ "parse/rows": {
+  "i": 958665,
+  "a": 46587,
+  "spread": 0.1
+ },
+ "stringify/records": {
+  "i": 2370462,
+  "a": 173733,
+  "spread": 0
+ },
+ "uneval/rows": {
+  "i": 3613845,
+  "a": 377213,
+  "spread": 0
+ },
+ "parse/records": {
+  "i": 2242929,
+  "a": 102579,
+  "spread": 602.3
+ },
+ "parse/numbers": {
+  "i": 159979,
+  "a": 10786,
+  "spread": 0.1
+ },
+ "stringify/numbers": {
+  "i": 326129,
+  "a": 11861,
+  "spread": 0.1
+ },
+ "uneval/records": {
+  "i": 6794552,
+  "a": 714194,
+  "spread": 0
+ },
+ "uneval/numbers": {
+  "i": 2228004,
+  "a": 152600,
+  "spread": 0
+ },
+ "stringify/strings": {
+  "i": 296375,
+  "a": 11172,
+  "spread": 0.1
+ },
+ "parse/strings": {
+  "i": 289034,
+  "a": 9305,
+  "spread": 0.1
+ },
+ "uneval/strings": {
+  "i": 875408,
+  "a": 83587,
+  "spread": 0.1
+ },
+ "stringify/html": {
+  "i": 1508696,
+  "a": 167232,
+  "spread": 0
+ },
+ "parse/html": {
+  "i": 524285,
+  "a": 29940,
+  "spread": 0.1
+ },
+ "uneval/html": {
+  "i": 1672585,
+  "a": 202436,
+  "spread": 121.6
+ },
+ "stringify/map": {
+  "i": 994861,
+  "a": 107685,
+  "spread": 0.1
+ },
+ "parse/map": {
+  "i": 1239525,
+  "a": 58278,
+  "spread": 0
+ },
+ "stringify/set": {
+  "i": 393480,
+  "a": 47004,
+  "spread": 152.3
+ },
+ "parse/set": {
+  "i": 531537,
+  "a": 31665,
+  "spread": 0.1
+ },
+ "uneval/map": {
+  "i": 3280073,
+  "a": 398466,
+  "spread": 390.2
+ },
+ "uneval/set": {
+  "i": 821718,
+  "a": 105163,
+  "spread": 0.1
+ },
+ "stringify/shared": {
+  "i": 923462,
+  "a": 98372,
+  "spread": 0
+ },
+ "parse/shared": {
+  "i": 818594,
+  "a": 34503,
+  "spread": 0.2
+ },
+ "stringify/bytes64k": {
+  "i": 154021,
+  "a": 133342,
+  "spread": 0
+ },
+ "uneval/shared": {
+  "i": 2886661,
+  "a": 349507,
+  "spread": 436.3
+ },
+ "parse/bytes64k": {
+  "i": 648306,
+  "a": 133577,
+  "spread": 0
+ },
+ "stringify/bytes32": {
+  "i": 465339,
+  "a": 54851,
+  "spread": 1507.2
+ },
+ "uneval/bytes32": {
+  "i": 944238,
+  "a": 90419,
+  "spread": 0.1
+ },
+ "parse/bytes32": {
+  "i": 429874,
+  "a": 39778,
+  "spread": 831.9
+ },
+ "unflatten/small": {
+  "i": 3013,
+  "a": 1535,
+  "spread": 0.1
+ },
+ "unflatten/rows": {
+  "i": 176566,
+  "a": 29171,
+  "spread": 0
+ },
+ "unflatten/records": {
+  "i": 753450,
+  "a": 88398,
+  "spread": 0.1
+ },
+ "unflatten/map": {
+  "i": 364106,
+  "a": 55473,
+  "spread": 2713.7
+ }
+}
