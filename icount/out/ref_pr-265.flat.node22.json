@@ -1,0 +1,67 @@
+{
+ "stringify/numbers": {
+  "i": 199228,
+  "a": 11093,
+  "spread": 0.1
+ },
+ "stringify/rows": {
+  "i": 998886,
+  "a": 66109,
+  "spread": 0.1
+ },
+ "stringify/small": {
+  "i": 11159,
+  "a": 2620,
+  "spread": 0.1
+ },
+ "stringify/records": {
+  "i": 2217743,
+  "a": 173905,
+  "spread": 0
+ },
+ "stringify/strings": {
+  "i": 225690,
+  "a": 9786,
+  "spread": 0.1
+ },
+ "stringify/map": {
+  "i": 918447,
+  "a": 109451,
+  "spread": 0
+ },
+ "stringify/html": {
+  "i": 1662806,
+  "a": 165334,
+  "spread": 0
+ },
+ "stringify/set": {
+  "i": 286506,
+  "a": 44700,
+  "spread": 0
+ },
+ "stringify/shared": {
+  "i": 896045,
+  "a": 96189,
+  "spread": 0
+ },
+ "stringify/bytes32": {
+  "i": 468166,
+  "a": 58190,
+  "spread": 0
+ },
+ "stringify/bytes64k": {
+  "i": 257832,
+  "a": 263785,
+  "spread": 0
+ },
+ "stringify/reducers": {
+  "i": 3036832,
+  "a": 172031,
+  "spread": 0
+ },
+ "stringify/content": {
+  "i": 3954998,
+  "a": 357555,
+  "spread": 0
+ }
+}
