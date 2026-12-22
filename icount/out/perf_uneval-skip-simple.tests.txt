@@ -1,0 +1,30 @@
+## tests, node 22
+ RUN  v5.0.1 /tmp/dv/perf_uneval-skip-simple
+ Test Files  16 passed (16)
+      Tests  1781 passed (1781)
+   Start at  10:23:38
+   Duration  4.26s (tests 84%, import 7%, transform 7%, worker 1%)
+## tests, node 24
+ RUN  v5.0.1 /tmp/dv/perf_uneval-skip-simple
+ Test Files  16 passed (16)
+      Tests  1813 passed (1813)
+   Start at  10:23:43
+   Duration  3.72s (tests 85%, import 8%, transform 6%, worker 1%)
+## tests, node 26
+ RUN  v5.0.1 /tmp/dv/perf_uneval-skip-simple
+ Test Files  16 passed (16)
+      Tests  1813 passed (1813)
+   Start at  10:23:47
+   Duration  3.30s (tests 85%, import 7%, transform 7%, worker 1%)
+## tsc, oxfmt
+Files:              206
+Lines:           120567
+Identifiers:      97554
+Symbols:         138881
+Types:            73466
+Instantiations:   79616
+Memory used:    137971K
+Memory allocs:   772341
+
+All matched files use the correct format.
+Finished in 16ms on 30 files using 4 threads.
