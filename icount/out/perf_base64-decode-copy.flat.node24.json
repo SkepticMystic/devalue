@@ -1,0 +1,22 @@
+{
+ "parse/bytes64k": {
+  "i": 514012,
+  "a": 133475,
+  "spread": 0.1
+ },
+ "parse/small": {
+  "i": 9448,
+  "a": 1571,
+  "spread": 0.1
+ },
+ "parse/bytes32": {
+  "i": 383778,
+  "a": 40045,
+  "spread": 932
+ },
+ "parse/records": {
+  "i": 2245171,
+  "a": 98131,
+  "spread": 601.6
+ }
+}

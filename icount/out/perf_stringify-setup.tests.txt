@@ -1,0 +1,30 @@
+## tests, node 22
+ RUN  v5.0.1 /tmp/dv/perf_stringify-setup
+ Test Files  16 passed (16)
+      Tests  1770 passed (1770)
+   Start at  10:01:52
+   Duration  3.80s (tests 83%, transform 8%, import 8%, worker 1%)
+## tests, node 24
+ RUN  v5.0.1 /tmp/dv/perf_stringify-setup
+ Test Files  16 passed (16)
+      Tests  1802 passed (1802)
+   Start at  10:01:56
+   Duration  3.41s (tests 85%, import 8%, transform 6%, worker 1%)
+## tests, node 26
+ RUN  v5.0.1 /tmp/dv/perf_stringify-setup
+ Test Files  16 passed (16)
+      Tests  1802 passed (1802)
+   Start at  10:02:00
+   Duration  3.20s (tests 86%, import 6%, transform 6%, worker 1%)
+## tsc, oxfmt
+Files:              206
+Lines:           120532
+Identifiers:      97496
+Symbols:         138869
+Types:            73466
+Instantiations:   79631
+Memory used:    137897K
+Memory allocs:   770996
+
+All matched files use the correct format.
+Finished in 14ms on 30 files using 4 threads.

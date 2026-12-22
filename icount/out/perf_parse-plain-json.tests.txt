@@ -1,0 +1,30 @@
+## tests, node 22
+ RUN  v5.0.1 /tmp/dv/perf_parse-plain-json
+ Test Files  16 passed (16)
+      Tests  1772 passed (1772)
+   Start at  10:07:38
+   Duration  3.50s (tests 82%, transform 9%, import 8%, worker 1%)
+## tests, node 24
+ RUN  v5.0.1 /tmp/dv/perf_parse-plain-json
+ Test Files  16 passed (16)
+      Tests  1804 passed (1804)
+   Start at  10:07:41
+   Duration  3.24s (tests 84%, import 8%, transform 6%, worker 1%)
+## tests, node 26
+ RUN  v5.0.1 /tmp/dv/perf_parse-plain-json
+ Test Files  16 passed (16)
+      Tests  1804 passed (1804)
+   Start at  10:07:45
+   Duration  3.02s (tests 85%, transform 7%, import 6%, worker 1%)
+## tsc, oxfmt
+Files:              206
+Lines:           120550
+Identifiers:      97511
+Symbols:         138872
+Types:            73471
+Instantiations:   79631
+Memory used:    137724K
+Memory allocs:   771305
+
+All matched files use the correct format.
+Finished in 15ms on 30 files using 4 threads.

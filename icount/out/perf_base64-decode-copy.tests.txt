@@ -1,0 +1,30 @@
+## tests, node 22
+ RUN  v5.0.1 /tmp/dv/perf_base64-decode-copy
+ Test Files  16 passed (16)
+      Tests  1774 passed (1774)
+   Start at  10:08:13
+   Duration  3.54s (tests 84%, transform 8%, import 7%, worker 1%)
+## tests, node 24
+ RUN  v5.0.1 /tmp/dv/perf_base64-decode-copy
+ Test Files  16 passed (16)
+      Tests  1806 passed (1806)
+   Start at  10:08:17
+   Duration  3.34s (tests 85%, import 8%, transform 6%, worker 1%)
+## tests, node 26
+ RUN  v5.0.1 /tmp/dv/perf_base64-decode-copy
+ Test Files  16 passed (16)
+      Tests  1806 passed (1806)
+   Start at  10:08:20
+   Duration  2.94s (tests 86%, import 7%, transform 7%, worker 1%)
+## tsc, oxfmt
+Files:              206
+Lines:           120535
+Identifiers:      97500
+Symbols:         138752
+Types:            73458
+Instantiations:   79624
+Memory used:    137833K
+Memory allocs:   771332
+
+All matched files use the correct format.
+Finished in 15ms on 30 files using 4 threads.

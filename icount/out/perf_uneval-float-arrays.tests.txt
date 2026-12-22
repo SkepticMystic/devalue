@@ -1,0 +1,30 @@
+## tests, node 22
+ RUN  v5.0.1 /tmp/dv/perf_uneval-float-arrays
+ Test Files  16 passed (16)
+      Tests  1770 passed (1770)
+   Start at  10:08:53
+   Duration  3.57s (tests 83%, import 9%, transform 7%, worker 1%)
+## tests, node 24
+ RUN  v5.0.1 /tmp/dv/perf_uneval-float-arrays
+ Test Files  16 passed (16)
+      Tests  1802 passed (1802)
+   Start at  10:08:57
+   Duration  3.12s (tests 84%, import 8%, transform 7%, worker 1%)
+## tests, node 26
+ RUN  v5.0.1 /tmp/dv/perf_uneval-float-arrays
+ Test Files  16 passed (16)
+      Tests  1802 passed (1802)
+   Start at  10:09:00
+   Duration  2.90s (tests 86%, import 7%, transform 6%, worker 1%)
+## tsc, oxfmt
+Files:              206
+Lines:           120533
+Identifiers:      97498
+Symbols:         138943
+Types:            73505
+Instantiations:   79768
+Memory used:    137940K
+Memory allocs:   771894
+
+All matched files use the correct format.
+Finished in 12ms on 30 files using 4 threads.

@@ -1,0 +1,30 @@
+## tests, node 22
+ RUN  v5.0.1 /tmp/dv/main
+ Test Files  16 passed (16)
+      Tests  1770 passed (1770)
+   Start at  10:13:31
+   Duration  3.83s (tests 84%, import 9%, transform 7%, worker 1%)
+## tests, node 24
+ RUN  v5.0.1 /tmp/dv/main
+ Test Files  16 passed (16)
+      Tests  1802 passed (1802)
+   Start at  10:13:35
+   Duration  3.47s (tests 85%, import 8%, transform 7%, worker 1%)
+## tests, node 26
+ RUN  v5.0.1 /tmp/dv/main
+ Test Files  16 passed (16)
+      Tests  1802 passed (1802)
+   Start at  10:13:39
+   Duration  2.98s (tests 87%, import 7%, transform 6%, worker 1%)
+## tsc, oxfmt
+Files:              206
+Lines:           120531
+Identifiers:      97492
+Symbols:         138869
+Types:            73466
+Instantiations:   79631
+Memory used:    137773K
+Memory allocs:   771850
+
+All matched files use the correct format.
+Finished in 11ms on 30 files using 4 threads.

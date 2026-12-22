@@ -1,0 +1,22 @@
+{
+ "uneval/floats": {
+  "i": 1148902,
+  "a": 94434,
+  "spread": 0.5
+ },
+ "uneval/bytes32": {
+  "i": 914936,
+  "a": 95730,
+  "spread": 0.1
+ },
+ "uneval/small-replacer": {
+  "i": 29632,
+  "a": 5310,
+  "spread": 0.1
+ },
+ "uneval/small": {
+  "i": 29460,
+  "a": 5206,
+  "spread": 0.1
+ }
+}

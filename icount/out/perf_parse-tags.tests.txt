@@ -1,0 +1,30 @@
+## tests, node 22
+ RUN  v5.0.1 /tmp/dv/perf_parse-tags
+ Test Files  16 passed (16)
+      Tests  1770 passed (1770)
+   Start at  10:05:44
+   Duration  3.84s (tests 83%, transform 8%, import 8%, worker 1%)
+## tests, node 24
+ RUN  v5.0.1 /tmp/dv/perf_parse-tags
+ Test Files  16 passed (16)
+      Tests  1802 passed (1802)
+   Start at  10:05:49
+   Duration  3.54s (tests 86%, import 7%, transform 5%, worker 1%)
+## tests, node 26
+ RUN  v5.0.1 /tmp/dv/perf_parse-tags
+ Test Files  16 passed (16)
+      Tests  1802 passed (1802)
+   Start at  10:05:53
+   Duration  3.09s (tests 87%, import 6%, transform 6%, worker 1%)
+## tsc, oxfmt
+Files:              206
+Lines:           120543
+Identifiers:      97512
+Symbols:         138887
+Types:            73482
+Instantiations:   79649
+Memory used:    137670K
+Memory allocs:   771328
+
+All matched files use the correct format.
+Finished in 13ms on 30 files using 4 threads.
