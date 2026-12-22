@@ -1,0 +1,30 @@
+## tests, node 22
+ RUN  v5.0.1 /tmp/dv/perf_escape-less-than
+ Test Files  16 passed (16)
+      Tests  1770 passed (1770)
+   Start at  09:57:09
+   Duration  3.38s (tests 83%, transform 8%, import 8%, worker 1%)
+## tests, node 24
+ RUN  v5.0.1 /tmp/dv/perf_escape-less-than
+ Test Files  16 passed (16)
+      Tests  1802 passed (1802)
+   Start at  09:57:12
+   Duration  3.03s (tests 84%, import 8%, transform 7%, worker 1%)
+## tests, node 26
+ RUN  v5.0.1 /tmp/dv/perf_escape-less-than
+ Test Files  16 passed (16)
+      Tests  1802 passed (1802)
+   Start at  09:57:16
+   Duration  2.73s (tests 85%, transform 7%, import 7%, worker 1%)
+## tsc, oxfmt
+Files:              206
+Lines:           120527
+Identifiers:      97478
+Symbols:         138857
+Types:            73463
+Instantiations:   79630
+Memory used:    137848K
+Memory allocs:   770994
+
+All matched files use the correct format.
+Finished in 11ms on 30 files using 4 threads.

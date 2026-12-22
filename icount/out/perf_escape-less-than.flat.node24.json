@@ -1,0 +1,157 @@
+{
+ "stringify/rows": {
+  "i": 1065968,
+  "a": 66392,
+  "spread": 0
+ },
+ "stringify/small": {
+  "i": 12037,
+  "a": 2850,
+  "spread": 0.1
+ },
+ "uneval/rows": {
+  "i": 3630498,
+  "a": 394593,
+  "spread": 0
+ },
+ "uneval/small": {
+  "i": 30534,
+  "a": 5423,
+  "spread": 0
+ },
+ "stringify/records": {
+  "i": 2371222,
+  "a": 179957,
+  "spread": 0
+ },
+ "stringify/numbers": {
+  "i": 326567,
+  "a": 11272,
+  "spread": 0.1
+ },
+ "uneval/numbers": {
+  "i": 2229390,
+  "a": 155559,
+  "spread": 0
+ },
+ "uneval/records": {
+  "i": 6821266,
+  "a": 741647,
+  "spread": 0
+ },
+ "stringify/strings": {
+  "i": 295901,
+  "a": 10546,
+  "spread": 0.1
+ },
+ "uneval/strings": {
+  "i": 876965,
+  "a": 87160,
+  "spread": 0.1
+ },
+ "stringify/html": {
+  "i": 1043026,
+  "a": 221085,
+  "spread": 0.1
+ },
+ "uneval/html": {
+  "i": 1267152,
+  "a": 285052,
+  "spread": 160.6
+ },
+ "stringify/map": {
+  "i": 995689,
+  "a": 111092,
+  "spread": 0.1
+ },
+ "stringify/set": {
+  "i": 393306,
+  "a": 47059,
+  "spread": 160.8
+ },
+ "uneval/set": {
+  "i": 823263,
+  "a": 107289,
+  "spread": 0.1
+ },
+ "uneval/map": {
+  "i": 3291484,
+  "a": 409745,
+  "spread": 389
+ },
+ "stringify/shared": {
+  "i": 923157,
+  "a": 98990,
+  "spread": 0
+ },
+ "stringify/bytes64k": {
+  "i": 242472,
+  "a": 263992,
+  "spread": 0
+ },
+ "uneval/shared": {
+  "i": 2888198,
+  "a": 347622,
+  "spread": 435.7
+ },
+ "stringify/bytes32": {
+  "i": 479637,
+  "a": 59069,
+  "spread": 1462.8
+ },
+ "uneval/bytes32": {
+  "i": 946075,
+  "a": 98777,
+  "spread": 0.1
+ },
+ "uneval/replacer": {
+  "i": 6868775,
+  "a": 741402,
+  "spread": 0
+ },
+ "uneval/emoji": {
+  "i": 337080,
+  "a": 61068,
+  "spread": 0.2
+ },
+ "uneval/cjk": {
+  "i": 337580,
+  "a": 60217,
+  "spread": 0.2
+ },
+ "uneval/small-replacer": {
+  "i": 30708,
+  "a": 5196,
+  "spread": 0
+ },
+ "uneval/set-flat": {
+  "i": 823555,
+  "a": 109343,
+  "spread": 0.1
+ },
+ "uneval/floats": {
+  "i": 1372775,
+  "a": 157164,
+  "spread": 0.5
+ },
+ "uneval/map-flat": {
+  "i": 3291856,
+  "a": 413186,
+  "spread": 388.9
+ },
+ "uneval/records-flat": {
+  "i": 6821638,
+  "a": 741495,
+  "spread": 0
+ },
+ "stringify/reducers": {
+  "i": 3205857,
+  "a": 172008,
+  "spread": 0
+ },
+ "stringify/content": {
+  "i": 2847549,
+  "a": 439733,
+  "spread": 98.5
+ }
+}
