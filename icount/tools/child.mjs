@@ -6,7 +6,10 @@ import { workloads } from './workloads.mjs';
 const [root, name, mode] = process.argv.slice(2);
 const d = await import(pathToFileURL(`${root}/src/index.js`).href);
 const { warm, ops, make } = workloads[name];
-const op = make(d);
+const raw = make(d);
+// FLAT=1: also pay for flattening a string result, as whoever writes it to a response would.
+// Without it, output built with `+=` is a rope whose copy is never counted
+const op = process.env.FLAT ? () => { const r = raw(); if (typeof r === 'string' && r.length) r.charCodeAt(r.length >> 1); return r; } : raw;
 let sink;
 const run = (k) => { for (let i = 0; i < k; i++) sink = op(); };
 if (mode === 'alloc') {

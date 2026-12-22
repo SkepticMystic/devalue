@@ -33,6 +33,49 @@ for (const k of ['small', 'rows', 'records', 'map']) {
 	workloads[`unflatten/${k}`] = { make: (d) => { const p = JSON.parse(d.stringify(data[k]())); return () => d.unflatten(p); } };
 }
 
+// SvelteKit always passes a replacer: a thenable check, then each `transport` hook
+workloads['uneval/replacer'] = { make: (d) => { const v = data.records(); const r = (t) => { if (typeof t?.then === 'function') return 'x'; }; return () => d.uneval(v, r); } };
+workloads['uneval/small-replacer'] = { make: (d) => { const v = data.small(); const r = (t) => { if (typeof t?.then === 'function') return 'x'; }; return () => d.uneval(v, r); } };
+Object.assign(COST, { 'uneval/small-replacer': 30000, 'uneval/replacer': 6830000 });
+// two-byte strings, with and without surrogate pairs
+workloads['uneval/emoji'] = { make: (d) => { const v = Array.from({ length: 100 }, (_, i) => `${w(i)} ${i} \u{1F600} lorem ipsum dolor sit amet, consectetur`); return () => d.uneval(v); } };
+workloads['uneval/cjk'] = { make: (d) => { const v = Array.from({ length: 100 }, (_, i) => `${w(i)} ${i} \u65e5\u672c lorem ipsum dolor sit amet, consectetur`); return () => d.uneval(v); } };
+// uneval returns a rope of string pieces; whoever writes it out pays to flatten it, so count that too
+for (const k of ['set', 'map', 'records']) {
+	COST[`uneval/${k}-flat`] = COST[`uneval/${k}`];
+	workloads[`uneval/${k}-flat`] = { make: (d) => { const v = data[k](); return () => { const s = d.uneval(v); s.charCodeAt(s.length >> 1); return s; }; } };
+}
+workloads['uneval/floats'] = { make: (d) => { const v = Float64Array.from({ length: 1000 }, (_, i) => i * 1.25); return () => d.uneval(v); } };
+
+// Nuxt always passes 8 reducers (is it a ref, is it reactive, ...) and SvelteKit 1 or more: each is called for every object, and nearly all decline
+const reducers = {
+	NuxtError: (v) => v instanceof Error && '__nuxt_error' in v && { message: v.message },
+	EmptyShallowRef: (v) => typeof v === 'object' && v !== null && v.__v_isRef === true && v.__v_isShallow === true && !v.value && '_',
+	EmptyRef: (v) => typeof v === 'object' && v !== null && v.__v_isRef === true && !v.value && '_',
+	ShallowRef: (v) => typeof v === 'object' && v !== null && v.__v_isRef === true && v.__v_isShallow === true && v.value,
+	ShallowReactive: (v) => typeof v === 'object' && v !== null && v.__v_isReactive === true && v.__v_isShallow === true && v.__v_raw,
+	Ref: (v) => typeof v === 'object' && v !== null && v.__v_isRef === true && v.value,
+	Reactive: (v) => typeof v === 'object' && v !== null && v.__v_isReactive === true && v.__v_raw,
+	Island: (v) => v?.__nuxt_island
+};
+workloads['stringify/reducers'] = { make: (d) => { const v = data.records(); return () => d.stringify(v, reducers); } };
+// Astro content store: Map<collection, Map<id, entry>>, where an entry is frontmatter + markdown body + rendered html
+const content = () => new Map([['blog', new Map(Array.from({ length: 30 }, (_, i) => [`post-${i}`, {
+	id: `post-${i}`, data: { title: `Post ${w(i)}`, description: `All about ${w(i)} and ${w(i + 1)}, in some detail`, pubDate: new Date(1.7e12 + i * 864e5), tags: [w(i), w(i + 3)], draft: false },
+	filePath: `src/content/blog/post-${i}.md`, digest: `a1b2c3d4e5f6${i}`, body: `# ${w(i)}\n\n${'Lorem ipsum [dolor](/x) sit amet, "consectetur" adipiscing.\n'.repeat(40)}`,
+	rendered: { html: `<h1 id="${w(i)}">${w(i)}</h1>\n${'<p>Lorem ipsum <a href="/x">dolor</a> sit amet, consectetur.</p>\n'.repeat(40)}`, metadata: { headings: [{ depth: 1, slug: w(i), text: w(i) }], localImagePaths: [], remoteImagePaths: [], frontmatter: { title: `Post ${w(i)}`, tags: [w(i), w(i + 3)] }, imagePaths: [] } }
+}]))]]);
+workloads['stringify/content'] = { make: (d) => { const v = content(); return () => d.stringify(v); } };
+workloads['parse/content'] = { make: (d) => { const s = d.stringify(content()); return () => d.parse(s); } };
+
+// parse: 300 instances of a class; many small sets; many object shapes in one payload; text people typed (quotes and line breaks, no `$`)
+class Point { constructor(x, y) { this.x = x; this.y = y; } }
+workloads['parse/custom'] = { make: (d) => { const s = d.stringify(Array.from({ length: 300 }, (_, i) => new Point(i, i * 2)), { Point: (v) => v instanceof Point && [v.x, v.y] }), r = { Point: ([x, y]) => new Point(x, y) }; return () => d.parse(s, r); } };
+workloads['parse/sets'] = { make: (d) => { const s = d.stringify(Array.from({ length: 300 }, (_, i) => new Set([i, i + 1]))); return () => d.parse(s); } };
+const mixed = () => Array.from({ length: 200 }, (_, i) => { const o = { id: i }; for (let j = 0; j < 6; j++) o[`k${i % 20}_${j}`] = j % 3 === 0 ? `v${i}` : j % 3 === 1 ? i * j : { [`n${i % 20}`]: i }; return o; });
+workloads['unflatten/mixed'] = { make: (d) => { const p = JSON.parse(d.stringify(mixed())); return () => d.unflatten(p); } };
+workloads['parse/typed'] = { make: (d) => { const s = d.stringify(Array.from({ length: 200 }, (_, i) => ({ id: i, author: `v${i}`, comment: `She said "no" ${i}\nand left`, likes: i }))); return () => d.parse(s); } };
+
 for (const [k, w] of Object.entries(workloads)) {
 	const c = COST[k] ?? 1e6;
 	w.warm = c < 5e4 ? 40000 : Math.max(60, Math.ceil(150e6 / c));
