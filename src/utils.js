@@ -89,6 +89,10 @@ export function is_plain_object(thing) {
 
 /** @param {any} thing */
 export function get_type(thing) {
+	// `toString` would only wrap this in `[object ...]` for us to take it out again
+	const tag = thing[Symbol.toStringTag];
+	if (typeof tag === 'string') return tag;
+
 	return Object.prototype.toString.call(thing).slice(8, -1);
 }
 
