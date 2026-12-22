@@ -1,0 +1,30 @@
+## tests, node 22
+ RUN  v5.0.1 /tmp/dv/perf_get-type
+ Test Files  16 passed (16)
+      Tests  1770 passed (1770)
+   Start at  10:21:31
+   Duration  4.15s (tests 83%, import 9%, transform 8%, worker 1%)
+## tests, node 24
+ RUN  v5.0.1 /tmp/dv/perf_get-type
+ Test Files  16 passed (16)
+      Tests  1802 passed (1802)
+   Start at  10:21:35
+   Duration  3.99s (tests 85%, import 8%, transform 6%, worker 1%)
+## tests, node 26
+ RUN  v5.0.1 /tmp/dv/perf_get-type
+ Test Files  16 passed (16)
+      Tests  1802 passed (1802)
+   Start at  10:21:39
+   Duration  4.21s (tests 87%, import 7%, transform 5%, worker 1%)
+## tsc, oxfmt
+Files:              206
+Lines:           120542
+Identifiers:      97502
+Symbols:         138871
+Types:            73484
+Instantiations:   79631
+Memory used:    137827K
+Memory allocs:   771217
+
+All matched files use the correct format.
+Finished in 24ms on 30 files using 4 threads.
