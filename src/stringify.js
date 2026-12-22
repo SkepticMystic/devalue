@@ -134,7 +134,7 @@ export async function flattenAsync(value, reducers, options) {
  * @param {boolean} async whether a promise is written, rather than an error
  * @param {boolean} [flat] whether the result is the value itself, rather than text
  */
-function writer(value, reducers, options, async, flat = false) {
+function writer(value, reducers, options, async, flat) {
 	const ops = merge_operations(defaults, options?.operations);
 	const references = options?.allowReferences ?? true;
 
@@ -350,9 +350,10 @@ function writer(value, reducers, options, async, flat = false) {
 	 */
 	function write(thing, id, ancestors) {
 		current = id;
-		root_values[id] = thing;
+		if (async) root_values[id] = thing;
 
-		stack.length = 0;
+		// setting the length of an array is a slow call in V8, even if it is empty
+		if (stack.length > 0) stack.length = 0;
 		if (ancestors !== null) for (let i = 0; i < ancestors.length; i += 1) stack.push(ancestors[i]);
 
 		/** @type {any} */
