@@ -1,0 +1,17 @@
+
+ RUN  v5.0.1 /tmp/dv/ref_pr-265
+
+
+ Test Files  16 passed (16)
+      Tests  1774 passed (1774)
+   Start at  09:08:18
+   Duration  2.94s (tests 84%, transform 8%, import 7%, worker 1%)
+
+Parse time:      0.085s
+Bind time:       0.039s
+Check time:      0.410s
+Emit time:       0.010s
+Total time:      0.552s
+
+All matched files use the correct format.
+Finished in 5ms on 13 files using 4 threads.
