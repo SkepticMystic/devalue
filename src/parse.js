@@ -104,6 +104,12 @@ function revive(payload, revivers, options, copy) {
 		break;
 	}
 
+	// the reviver for each custom tag met so far, by the whole tag, `"$:Name"`.
+	// taking the name out of the tag makes a new string every time, which is slow
+	// to look up as a property, and there can be thousands of values of one type
+	/** @type {Map<string, Reviver> | undefined} */
+	let found;
+
 	/**
 	 * @template T
 	 * @param {T} value
@@ -264,8 +270,8 @@ function revive(payload, revivers, options, copy) {
 		const first = v[0];
 
 		if (typeof first === 'string' && first.charCodeAt(0) === DOLLAR) {
-			if (first.charCodeAt(1) === COLON) return custom(v, first.slice(2));
-			if (first.charCodeAt(1) === HASH) return builtin(v, first.slice(2));
+			if (first.charCodeAt(1) === COLON) return custom(v, first);
+			if (first.charCodeAt(1) === HASH) return builtin(v, first);
 		}
 
 		if (in_place) {
@@ -361,11 +367,11 @@ function revive(payload, revivers, options, copy) {
 	/**
 	 * `["$#Name", ...]`, a built-in type
 	 * @param {any[]} v
-	 * @param {string} name
+	 * @param {string} tag
 	 */
-	function builtin(v, name) {
-		switch (name) {
-			case 'Map': {
+	function builtin(v, tag) {
+		switch (tag) {
+			case '$#Map': {
 				// [key, value, key, value, ...]
 				const entries = v[1];
 				if (v.length !== 2 || !Array.isArray(entries) || entries.length % 2 !== 0) invalid();
@@ -379,7 +385,7 @@ function revive(payload, revivers, options, copy) {
 				return map;
 			}
 
-			case 'Set': {
+			case '$#Set': {
 				const members = v[1];
 				if (v.length !== 2 || !Array.isArray(members)) invalid();
 
@@ -390,7 +396,7 @@ function revive(payload, revivers, options, copy) {
 				return set;
 			}
 
-			case 'Object': {
+			case '$#Object': {
 				if (v.length !== 2) invalid();
 
 				// the box is numbered before the primitive inside it
@@ -401,7 +407,7 @@ function revive(payload, revivers, options, copy) {
 				return boxed;
 			}
 
-			case 'null': {
+			case '$#null': {
 				const raw = v[1];
 
 				if (v.length !== 2 || raw === null || typeof raw !== 'object' || Array.isArray(raw)) {
@@ -411,6 +417,8 @@ function revive(payload, revivers, options, copy) {
 				return properties(register(ops.createNullPrototypeObject()), raw);
 			}
 		}
+
+		const name = tag.slice(2);
 
 		if (VIEW_TYPES.has(name)) {
 			// the buffer, or [buffer, byteOffset, length] for a view of part of it
@@ -443,32 +451,36 @@ function revive(payload, revivers, options, copy) {
 	/**
 	 * `["$:Name", ...]`, a custom type
 	 * @param {any[]} v
-	 * @param {string} name
+	 * @param {string} tag
 	 */
-	function custom(v, name) {
-		if (revivers && Object.hasOwn(revivers, name)) {
-			if (v.length !== 2) invalid();
+	function custom(v, tag) {
+		let reviver = found?.get(tag);
 
-			const reviver = revivers[name];
+		if (reviver === undefined) {
+			const name = tag.slice(2);
+			if (!revivers || !Object.hasOwn(revivers, name)) throw new Error(`Unknown type ${name}`);
 
-			// `{ create, fill }`: the value exists before its payload is read, so
-			// the payload can refer to it
-			if (typeof reviver !== 'function') {
-				const value = register(reviver.create());
-				reviver.fill(value, build(v[1]));
-				return value;
-			}
+			reviver = revivers[name];
+			(found ??= new Map()).set(tag, reviver);
+		}
 
-			if (values === null) return reviver(build(v[1]));
+		if (v.length !== 2) invalid();
 
-			const n = values.push(PENDING) - 1;
-			const value = reviver(build(v[1]));
-			values[n] = value;
-
+		// `{ create, fill }`: the value exists before its payload is read, so
+		// the payload can refer to it
+		if (typeof reviver !== 'function') {
+			const value = register(reviver.create());
+			reviver.fill(value, build(v[1]));
 			return value;
 		}
 
-		throw new Error(`Unknown type ${name}`);
+		if (values === null) return reviver(build(v[1]));
+
+		const n = values.push(PENDING) - 1;
+		const value = reviver(build(v[1]));
+		values[n] = value;
+
+		return value;
 	}
 
 	if (sections === null) return build(payload);
