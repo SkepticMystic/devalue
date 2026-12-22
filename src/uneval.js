@@ -443,8 +443,8 @@ export function uneval(value, replacer) {
 				let obj = '';
 				for (let i = 0; i < keys.length; i += 1) {
 					let prefix = key_prefixes.get(keys[i]);
-					if (prefix === undefined) key_prefixes.set(keys[i], (prefix = `${safe_key(keys[i])}:`));
-					obj += (i > 0 ? ',' : '') + prefix + stringify(thing[keys[i]]);
+					if (prefix === undefined) key_prefixes.set(keys[i], (prefix = `,${safe_key(keys[i])}:`));
+					obj += (i > 0 ? prefix : prefix.slice(1)) + stringify(thing[keys[i]]);
 				}
 				const proto = Object.getPrototypeOf(thing);
 				if (proto === null) {
