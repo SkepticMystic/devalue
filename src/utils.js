@@ -89,7 +89,18 @@ export function is_plain_object(thing) {
 
 /** @param {any} thing */
 export function get_type(thing) {
-	return Object.prototype.toString.call(thing).slice(8, -1);
+	// typed arrays, `URL` and the like: `toString` would only wrap this in
+	// `[object ...]` for us to take it out again
+	const tag = thing[Symbol.toStringTag];
+	if (typeof tag === 'string') return tag;
+
+	// the two most common types, without allocating a substring that then
+	// has to be compared by content
+	const str = Object.prototype.toString.call(thing);
+	if (str === '[object Object]') return 'Object';
+	if (str === '[object Array]') return 'Array';
+
+	return str.slice(8, -1);
 }
 
 /** @param {any} thing */
