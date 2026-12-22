@@ -29,13 +29,32 @@ function invalid() {
 }
 
 /**
+ * Whether `json` is only JSON, so that there is nothing in it to revive or
+ * reject. Every marker has a `$` in it. An escape can write the `$`, or part of
+ * `__proto__`, some other way, but only one that starts with `\u00`
+ * @param {string} json
+ */
+function is_plain_json(json) {
+	return (
+		typeof json === 'string' &&
+		!json.includes('$') &&
+		!json.includes('\\u00') &&
+		!json.includes('__proto__')
+	);
+}
+
+/**
  * Revive a value serialized with `devalue.stringify`
  * @param {string} serialized
  * @param {Record<string, Reviver>} [revivers]
  * @param {ParseOptions} [options]
  */
 export function parse(serialized, revivers, options) {
-	return revive(JSON.parse(serialized), revivers, options, false);
+	const parsed = JSON.parse(serialized);
+
+	return is_plain_json(serialized) && !options?.operations
+		? parsed
+		: revive(parsed, revivers, options, false);
 }
 
 /**
