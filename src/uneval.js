@@ -291,12 +291,20 @@ export function uneval(value, replacer) {
 	const key_prefixes = new Map();
 
 	/**
+	 * Kept apart from `stringify_value`, whose closures capture `thing`. That
+	 * costs an allocation for every call, even one that returns straight away
 	 * @param {any} thing
 	 * @returns {string}
 	 */
 	function stringify(thing) {
-		if (is_simple(thing)) return stringify_primitive(thing);
+		return is_simple(thing) ? stringify_primitive(thing) : stringify_value(thing);
+	}
 
+	/**
+	 * @param {any} thing
+	 * @returns {string}
+	 */
+	function stringify_value(thing) {
 		const name = names.get(thing);
 
 		if (name) {
