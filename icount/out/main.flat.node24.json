@@ -1,0 +1,42 @@
+{
+ "stringify/small": {
+  "i": 12004,
+  "a": 2837,
+  "spread": 0.1
+ },
+ "parse/small": {
+  "i": 9465,
+  "a": 1614,
+  "spread": 0.1
+ },
+ "stringify/records": {
+  "i": 2371185,
+  "a": 174341,
+  "spread": 0
+ },
+ "uneval/small": {
+  "i": 30534,
+  "a": 5180,
+  "spread": 0
+ },
+ "unflatten/small": {
+  "i": 3030,
+  "a": 1527,
+  "spread": 0.1
+ },
+ "parse/records": {
+  "i": 2244984,
+  "a": 103546,
+  "spread": 601.6
+ },
+ "unflatten/records": {
+  "i": 753646,
+  "a": 85877,
+  "spread": 0.1
+ },
+ "uneval/records": {
+  "i": 6821266,
+  "a": 741313,
+  "spread": 0
+ }
+}
