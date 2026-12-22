@@ -1,0 +1,90 @@
+## tests, node 22
+ ✓ |unit| test/buffer.test.js (60 tests) 69ms
+ ✓ |unit| test/index.test.js (726 tests) 957ms
+   ✓ uneval: large graphs (2)
+     ✓ serializes more than 65534 repeated references to valid JS 345ms
+     ✓ serializes an oversized custom graph to valid JS 356ms
+ ✓ |unit| test/references-option.test.js (25 tests) 23ms
+ ✓ |unit| test/uneval-primitives.test.js (22 tests) 884ms
+   ✓ uneval: repeated primitives (22)
+     ✓ supports more hoisted primitives than the function parameter limit 589ms
+ ✓ |unit| test/error-path.test.js (20 tests) 13ms
+ ✓ |unit| test/flatten.test.js (9 tests) 11ms
+ ✓ |unit| test/stringify-async.test.js (11 tests) 1281ms
+ ✓ |unit| src/utils.test.js (11 tests) 8ms
+ ✓ |unit| test/stringify-keys.test.js (6 tests) 41ms
+ ✓ |unit| test/uneval-typed-array.test.js (32 tests) 31ms
+ ✓ |unit| src/base64.test.js (13 tests) 5ms
+ ✓ |unit| test/fuzz.test.js (3 tests) 2531ms
+   ✓ randomised round trips (3)
+     ✓ stringify and every way of reading agree 1028ms
+     ✓ a value read back from stringifyAsync settles to the original 1045ms
+     ✓ readers agree on damaged payloads, and strict results are trees 456ms
+ Test Files  16 passed (16)
+      Tests  1781 passed (1781)
+   Start at  10:00:38
+   Duration  3.28s (tests 83%, transform 9%, import 7%, worker 1%)
+## tests, node 24
+ ✓ |unit| test/stringify-async.test.js (11 tests) 1247ms
+ ✓ |unit| test/format.test.js (329 tests) 147ms
+ ✓ |unit| test/parse-operations.test.js (466 tests) 150ms
+ ✓ |unit| test/uneval-ordering.test.js (55 tests) 71ms
+ ✓ |unit| test/uneval-primitives.test.js (22 tests) 860ms
+   ✓ uneval: repeated primitives (22)
+     ✓ supports more hoisted primitives than the function parameter limit 592ms
+ ✓ |unit| test/buffer.test.js (60 tests) 72ms
+ ✓ |unit| test/stringify-keys.test.js (6 tests) 46ms
+ ✓ |unit| test/uneval-typed-array.test.js (32 tests) 25ms
+ ✓ |unit| test/fuzz.test.js (3 tests) 2389ms
+   ✓ randomised round trips (3)
+     ✓ stringify and every way of reading agree 906ms
+     ✓ a value read back from stringifyAsync settles to the original 1085ms
+     ✓ readers agree on damaged payloads, and strict results are trees 396ms
+ ✓ |unit| test/references-option.test.js (25 tests) 25ms
+ ✓ |unit| test/error-path.test.js (20 tests) 11ms
+ ✓ |unit| test/operations.test.js (25 tests) 26ms
+ ✓ |unit| test/flatten.test.js (9 tests) 12ms
+ ✓ |unit| src/utils.test.js (11 tests) 8ms
+ ✓ |unit| src/base64.test.js (13 tests) 7ms
+ Test Files  16 passed (16)
+      Tests  1813 passed (1813)
+   Start at  10:00:42
+   Duration  3.12s (tests 85%, transform 7%, import 7%, worker 1%)
+## tests, node 26
+ ✓ |unit| test/stringify-async.test.js (11 tests) 1275ms
+ ✓ |unit| test/parse-operations.test.js (466 tests) 176ms
+ ✓ |unit| test/uneval-primitives.test.js (22 tests) 713ms
+   ✓ uneval: repeated primitives (22)
+     ✓ supports more hoisted primitives than the function parameter limit 523ms
+ ✓ |unit| test/format.test.js (329 tests) 156ms
+ ✓ |unit| test/fuzz.test.js (3 tests) 1972ms
+   ✓ randomised round trips (3)
+     ✓ stringify and every way of reading agree 746ms
+     ✓ a value read back from stringifyAsync settles to the original 888ms
+     ✓ readers agree on damaged payloads, and strict results are trees 336ms
+ ✓ |unit| test/buffer.test.js (60 tests) 66ms
+ ✓ |unit| test/uneval-ordering.test.js (55 tests) 72ms
+ ✓ |unit| test/stringify-keys.test.js (6 tests) 46ms
+ ✓ |unit| test/operations.test.js (25 tests) 19ms
+ ✓ |unit| test/uneval-typed-array.test.js (32 tests) 25ms
+ ✓ |unit| test/references-option.test.js (25 tests) 24ms
+ ✓ |unit| test/flatten.test.js (9 tests) 13ms
+ ✓ |unit| test/error-path.test.js (20 tests) 15ms
+ ✓ |unit| src/utils.test.js (11 tests) 7ms
+ ✓ |unit| src/base64.test.js (13 tests) 6ms
+ Test Files  16 passed (16)
+      Tests  1813 passed (1813)
+   Start at  10:00:46
+   Duration  2.87s (tests 85%, import 7%, transform 7%, worker 1%)
+## tsc, oxfmt
+Files:              206
+Lines:           120561
+Identifiers:      97546
+Symbols:         138879
+Types:            73466
+Instantiations:   79616
+Memory used:    137728K
+Memory allocs:   772279
+
+All matched files use the correct format.
+Finished in 11ms on 30 files using 4 threads.
