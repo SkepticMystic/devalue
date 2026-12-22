@@ -2007,6 +2007,11 @@ const invalid = [
 		message: 'Cannot parse an object with a `__proto__` property'
 	},
 	{
+		name: 'prototype pollution with an escaped key',
+		json: '{"\\u005f_pr\\u006Fto__":{}}',
+		message: 'Cannot parse an object with a `__proto__` property'
+	},
+	{
 		name: 'nested prototype pollution',
 		json: '{"a":[{"__proto__":{}}]}',
 		message: 'Cannot parse an object with a `__proto__` property'
@@ -2185,6 +2190,13 @@ test('unflatten ignores inherited properties', () => {
 	expect(Object.keys(result)).toEqual(['own']);
 	expect(result.own).toBe(NaN);
 	expect(Object.hasOwn(result, 'inherited')).toBe(false);
+});
+
+test('a marker can be written with an escape', () => {
+	expect(parse('{"a":"\\u0024u","b":["\\u0024#Set",[1]]}')).toEqual({
+		a: undefined,
+		b: new Set([1])
+	});
 });
 
 test.each([
