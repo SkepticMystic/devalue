@@ -19,7 +19,11 @@ export function encode_buffer(array_buffer) {
 
 /**	@type {(base64: string) => ArrayBuffer} */
 export function decode_buffer(base64) {
-	return Uint8Array.from(Buffer.from(base64, 'base64')).buffer;
+	const bytes = Buffer.from(base64, 'base64');
+
+	// a small Buffer is a slice of a pool it shares with others, so its bytes
+	// are copied out. a large one is alone in its ArrayBuffer, which can be used
+	return bytes.byteLength === bytes.buffer.byteLength ? bytes.buffer : new Uint8Array(bytes).buffer;
 }
 
 /* Legacy runtimes */
