@@ -126,25 +126,34 @@ const is_well_formed =
 		? (str) => str.isWellFormed()
 		: (str) => !surrogate.test(str);
 
+/** @type {Record<string, string>} */
+const raw_escapes = { '<': '\\u003C', '\u2028': '\\u2028', '\u2029': '\\u2029' };
+
 /**
  * Escapes what `JSON.stringify` leaves raw: `<` (so output is safe inside a
  * `<script>` tag) and the line/paragraph separators (for engines predating
- * ES2019, which rejected them in string literals). It already emits every other
- * escape we need, including unpaired surrogates as `\\udXXX`, so the result
- * survives UTF-8 transport.
+ * ES2019, which rejected them in string literals). `JSON.stringify` already
+ * emits every other escape we need, including unpaired surrogates as `\\udXXX`,
+ * so the result survives UTF-8 transport.
  *
  * One byte strings cannot contain the separators, so the scans are cheap when
- * there is nothing to do. Replacing one character with a fixed string is much
- * faster than matching all three with a callback, called for every `<`
+ * there is nothing to do
  * @param {string} json
  */
 export function escape_json(json) {
-	return json.indexOf('<') === -1 && json.indexOf('\u2028') === -1 && json.indexOf('\u2029') === -1
-		? json
-		: json
-				.replace(/\u2028/g, '\\u2028')
-				.replace(/\u2029/g, '\\u2029')
-				.replace(/</g, '\\u003C');
+	if (json.indexOf('\u2028') !== -1 || json.indexOf('\u2029') !== -1) {
+		return json.replace(/[<\u2028\u2029]/g, (char) => raw_escapes[char]);
+	}
+
+	if (json.indexOf('<') === -1) return json;
+
+	// the common case, and much faster with a fixed string than with a callback
+	const escaped = json.replace(/</g, '\\u003C');
+
+	// V8 returns unjoined pieces, which take several times the memory and keep
+	// `json` alive. Reading a character joins them, but only if the character is
+	// used: otherwise the read is optimised away. JSON never starts with a NUL
+	return escaped.charCodeAt(0) === 0 ? '' : escaped;
 }
 
 /** @param {string} str */
